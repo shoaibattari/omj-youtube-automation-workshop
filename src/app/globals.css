@@ -39,10 +39,25 @@
   --color-biz-bg: #faf7f4;
   --color-biz-surface-2: #fcfaf8;
 
+  /* biz camp home page (/biz) */
+  --color-camp-ink: #3a1830;
+  --color-camp-muted: #70495f;
+  --color-camp-pink: #e5007d;
+  --color-camp-pink-dark: #b50b61;
+  --color-camp-line: #f0d6dd;
+  --color-camp-edge: #f2d9e3;
+
   /* gradient colors */
   --color-gradient-grey: hsla(0, 0%, 20%, 1);
   --color-gradient-black: hsla(0, 0%, 0%, 1);
   --color-gradient-blacklight: rgba(51, 51, 51, 1);
+}
+
+/* /biz fonts: the variables are set by next/font in biz/page.jsx */
+@theme inline {
+  --font-camp-heading: var(--font-barlow), Impact, "Arial Narrow", sans-serif;
+  --font-camp-body: var(--font-dm-sans), system-ui, sans-serif;
+  --font-camp-hand: var(--font-caveat), cursive;
 }
 
 @layer base {
@@ -102,7 +117,108 @@
     linear-gradient(to bottom, currentColor 1px, transparent 1px);
   background-size: 40px 40px;
 }
-/* /biz hero bot */
-@keyframes biz-float {
-  50% { transform: translateY(-6px); }
+
+/* ---------- /biz home: animations and effects Tailwind can't express ---------- */
+html:has(.biz-home) {
+  scroll-behavior: smooth;
+  scrollbar-color: #e5007d #fff0ea;
+}
+body:has(.biz-home dialog[open]) { overflow: hidden; }
+.biz-home :focus-visible { outline: 3px solid #a41567; outline-offset: 5px; }
+.biz-home #dialog-title, .biz-home #reveal-board { outline: none; }
+
+.biz-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, #ffffff70 48%, transparent 66%);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+.biz-shine:not(:disabled):hover::after { transform: translateX(130%); transition: transform .7s; }
+
+.biz-tilt { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+
+.biz-mission {
+  border-color: rgba(var(--c), .35);
+  background: linear-gradient(145deg, rgba(var(--c), .15), #ffffffe6 65%);
+  box-shadow: 0 6px 0 rgba(var(--c), .22), 0 18px 34px rgba(var(--c), .15), inset 0 1px #fff;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+.biz-mission:hover, .biz-mission:active {
+  box-shadow: 0 8px 0 rgba(var(--c), .28), 0 24px 44px rgba(var(--c), .25), inset 0 1px #fff;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.025);
+}
+.biz-mission::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--c), .13), transparent 65%);
+  transition: opacity .3s;
+}
+@media (hover: hover) { .biz-mission:hover::before { opacity: 1; } }
+.biz-mission[data-opened="true"] {
+  border-color: #f5a623;
+  background: linear-gradient(145deg, rgba(var(--c), .25), #fff8e8 72%);
+}
+.biz-mission-icon {
+  background: radial-gradient(circle at 30% 25%, #ffffffd0, rgba(var(--c), .95) 38%, rgba(var(--c), .35));
+  box-shadow: 0 10px 22px rgba(var(--c), .6), inset -5px -7px 12px #0005;
+  animation: biz-bob 4s ease-in-out infinite;
+}
+.biz-mission-arrow { background: #fff; border-color: rgba(var(--c), .4); transition: rotate .3s, background .3s; }
+.biz-mission:hover .biz-mission-arrow { rotate: 45deg; color: #fff; background: rgb(var(--c)); }
+.biz-mission[data-opened="true"] .biz-mission-arrow { rotate: none; color: #321427; background: #ffc44d; border-color: #ffe29b; }
+
+.biz-progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 100px;
+  overflow: hidden;
+  background: #f7dfe8;
+}
+.biz-progress::-webkit-progress-bar { background: #f7dfe8; }
+.biz-progress::-webkit-progress-value { background: linear-gradient(90deg, #e5007d, #ff9f1c); border-radius: 100px; transition: width .24s; }
+.biz-progress::-moz-progress-bar { background: linear-gradient(90deg, #e5007d, #ff9f1c); }
+
+/* Scroll reveal: Effects.jsx sets "wait", so everything stays visible without JS */
+[data-sr] { transition: opacity .8s, translate .8s cubic-bezier(.2, .8, .2, 1); }
+[data-sr].biz-mission { transition: transform .28s ease-out, box-shadow .28s, opacity .8s, translate .8s cubic-bezier(.2, .8, .2, 1); }
+[data-sr="wait"] { opacity: 0; translate: 0 42px; }
+
+.biz-rise > * { animation: biz-rise .9s cubic-bezier(.2, .8, .2, 1) both; }
+.biz-rise > :nth-child(2) { animation-delay: .1s; }
+.biz-rise > :nth-child(3) { animation-delay: .22s; }
+.biz-rise > :nth-child(4) { animation-delay: .34s; }
+.biz-rise > :nth-child(5) { animation-delay: .46s; }
+.biz-rise > :nth-child(6) { animation-delay: .58s; }
+
+@keyframes biz-rise { from { opacity: 0; translate: 0 32px; filter: blur(8px); } }
+@keyframes biz-float { 50% { translate: 0 -16px; } }
+@keyframes biz-bob { 50% { translate: 0 -11px; } }
+@keyframes biz-twinkle { 50% { scale: 1.3; rotate: 90deg; opacity: .55; } }
+@keyframes biz-ticker { to { transform: translateX(-50%); } }
+@keyframes biz-throb { 50% { scale: 1.035; } }
+@keyframes biz-hop { 35% { translate: 0 -14px; rotate: -8deg; } 65% { rotate: 7deg; } }
+@keyframes biz-pop { from { opacity: .55; transform: translateY(5px) scale(.985); } }
+@keyframes biz-dialog-in { from { opacity: 0; transform: perspective(900px) rotateX(-22deg) translateY(50px) scale(.9); } }
+@keyframes biz-sway { 50% { transform: rotateY(-7deg) rotateX(3deg) translateY(-7px); } }
+@keyframes biz-five {
+  0%, 55%, 100% { rotate: 0deg; translate: 0 0; }
+  25% { rotate: 7deg; translate: 6px -10px; }
+  40% { rotate: -19deg; translate: -22px -30px; }
+}
+@keyframes biz-clap {
+  0%, 25%, 70%, 100% { opacity: 0; scale: .3; }
+  40% { opacity: 1; scale: 1.3; }
+  55% { opacity: 1; scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.biz-home) { scroll-behavior: auto; }
+  .biz-mission-icon, .biz-rise > * { animation: none; }
 }
