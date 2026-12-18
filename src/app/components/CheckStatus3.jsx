@@ -11,6 +11,9 @@ import {
 } from "react-icons/fa";
 import { toast } from "react-toastify";
 import { workshopData } from "../data/workshopData";
+import { advanceBatchData } from "../data/advanceBatchData";
+
+const combinedData = [...workshopData, ...advanceBatchData];
 
 export default function StatusPage() {
   const [query, setQuery] = useState("");
@@ -53,15 +56,17 @@ export default function StatusPage() {
       const searchText = query.trim().toLowerCase();
       const normalizedSearch = normalizePhone(searchText);
 
-      const matchedData = workshopData.filter((person) => {
-        const personPhone = normalizePhone(person.whatsaapNumber);
-        const participantId = person.participantId?.toLowerCase() || "";
+      const matchedData = combinedData.filter((person) => {
+        const personPhone = normalizePhone(person.whatsaapNumber || person.normalizedPhone);
+        const participantId = (person.studentId || person.participantId || "").toLowerCase();
 
         // Last 3 digits of Participant ID
         const last3Digits = participantId.slice(-3);
 
         return (
-          personPhone === normalizedSearch || last3Digits === searchText // Exact phone number match // e.g. 255
+          personPhone === normalizedSearch ||
+          participantId === searchText ||
+          last3Digits === searchText // Exact phone number match // e.g. 255
         );
       });
 
@@ -323,7 +328,10 @@ export default function StatusPage() {
                   {(() => {
                     const courseLower = participant?.course?.toLowerCase() || "";
                     const isWebDev = courseLower.includes("web development");
-                    const isAdvanceTactics = courseLower.includes("advance tectics");
+                    const isAdvanceTactics =
+                      courseLower.includes("advance tectics") ||
+                      courseLower.includes("advance tactics") ||
+                      participant?.studentId?.startsWith("b2-adv");
 
                     const primaryColor = isWebDev ? "#0066FF" : isAdvanceTactics ? "#9333ea" : "#FF0000";
                     const secondaryColor = isWebDev ? "#0047cc" : isAdvanceTactics ? "#7e22ce" : "#cc0000";
@@ -365,7 +373,7 @@ export default function StatusPage() {
                           </h2>
 
                           <p className="text-[11px] tracking-[0.15em] font-bold uppercase mt-1 text-white/90">
-                            {isWebDev ? "Batch 4" : isAdvanceTactics ? "Batch 1" : "Batch 2"}
+                            {isWebDev ? "Batch 4" : isAdvanceTactics ? "Batch 2 Advance" : "Batch 2"}
                           </p>
 
                           <div className="mt-2 w-24 h-24 mx-auto rounded-full border-4 overflow-hidden bg-[#0d0d2b] shadow-xl" style={{ borderColor: primaryColor, boxShadow: `0 10px 15px -3px ${primaryColor}4D` }}>
@@ -378,21 +386,23 @@ export default function StatusPage() {
                           </div>
 
                           <div className="space-y-1">
-                            <h3 className="text-2xl mt-1 font-black uppercase tracking-tighter leading-none max-w-[280px] mx-auto truncate">
+                            <h3 className="text-xl mt-2 font-black uppercase tracking-tight leading-snug max-w-[300px] mx-auto truncate text-white">
                               {participant.fullName} {participant.gender?.toLowerCase() === "female" ? (participant.maritalStatus?.toLowerCase() === "married" ? "W/O" : "D/O") : "S/O"} {participant.fatherName}
                             </h3>
 
-                            <p className="text-white font-bold text-xl tracking-widest">
-                              {isWebDev ? "OMJ-YT4" : isAdvanceTactics ? "OMJ-YT1" : "OMJ-YT2"}-{participant.participantId}
+                            <p className="text-white font-extrabold text-lg tracking-widest font-mono uppercase">
+                              {participant.studentId || (isWebDev ? "OMJ-YT4" : isAdvanceTactics ? "OMJ-YT1" : "OMJ-YT2") + `-${participant.participantId}`}
                             </p>
 
-                            <h3 className="text-lg font-black text-white uppercase tracking-tighter leading-none">
+                            <p className="text-sm font-black text-white/90 uppercase tracking-widest leading-none pt-0.5">
                               Student Card
-                            </h3>
+                            </p>
 
-                            <div className="mt-2">
-                              <span className={`inline-block backdrop-blur-sm text-white text-[11px] font-black uppercase tracking-[0.15em] px-4 py-1 rounded-full border ${participant.mode?.toLowerCase() === "hybrid" || participant.mode?.toLowerCase() === "hybird"
+                            <div className="pt-1">
+                              <span className={`inline-block backdrop-blur-sm text-white text-[10px] font-black uppercase tracking-[0.15em] px-3.5 py-0.5 rounded-full border ${participant.mode?.toLowerCase() === "hybrid" || participant.mode?.toLowerCase() === "hybird"
                                 ? "bg-orange-500/30 border-orange-400/50"
+                                : participant.mode?.toLowerCase() === "online"
+                                ? "bg-blue-500/30 border-blue-400/50"
                                 : "bg-emerald-500/30 border-emerald-400/50"
                                 }`}>
                                 {participant.mode || "-"}
@@ -401,12 +411,11 @@ export default function StatusPage() {
                           </div>
                         </div>
 
-                        <div className="absolute bottom-0 w-full py-4 px-6 flex justify-between items-center text-white" style={{ background: `linear-gradient(to right, ${primaryColor}, ${secondaryColor})` }}>
-                          <p className="text-[18px] font-black uppercase">
+                        <div className="absolute bottom-0 w-full py-3.5 px-6 flex justify-between items-center text-white" style={{ background: `linear-gradient(to right, ${primaryColor}, ${secondaryColor})` }}>
+                          <p className="text-base font-black uppercase tracking-tight">
                             Social Welfare Committee
                           </p>
-
-                          <div className="w-6 h-6 bg-[#0a0a1a] rounded"></div>
+                          <div className="w-5 h-5 bg-[#0a0a1a] rounded"></div>
                         </div>
                       </>
                     );

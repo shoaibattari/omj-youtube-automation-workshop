@@ -1,0 +1,64 @@
+.page{background:#fff7ed;color:#2d1a2a;font:16px/1.5 system-ui,sans-serif;min-height:100vh}
+.page *{box-sizing:border-box}
+.wrap{width:min(1120px,92%);margin:auto}
+.page header,.hero{display:flex;align-items:center;gap:20px}
+.page header{padding:18px 0;border-bottom:1px solid #eedbcf;gap:10px;line-height:1.25}
+.page header a{margin-left:auto;background:#291524;padding:10px 16px;font-size:14px}
+.page header a,.hero a{display:inline-block;cursor:pointer;background:#bd0066;color:white;border:0;border-radius:40px;padding:14px 22px;font-weight:750;text-decoration:none;transition:transform .2s}
+.page header a:hover,.hero a:hover{transform:translateY(-2px)}
+.hero{padding:52px 0;justify-content:space-between}
+.hero>div{width:48%}
+.hero b,.hero h1 span{color:#bd0066}
+.hero b,.page header small{font-size:13px;font-weight:750;letter-spacing:.04em}
+.hero h1{font-size:clamp(44px,7vw,86px);letter-spacing:-.065em;line-height:1;margin:18px 0;font-weight:950}
+.hero h2{font-size:clamp(25px,3vw,38px);font-weight:850;line-height:1.15;letter-spacing:-.04em;margin:12px 0}
+.hero p{margin:16px 0;color:#68525d}
+.art{position:relative}
+.art img:first-child{width:100%;border-radius:36% 18% 36% 18%;box-shadow:8px 10px #ffcd54}
+.art img:last-child{position:absolute;width:22%;bottom:-3%;left:0;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.art img:last-child{animation:none}}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tiles div{padding:20px;border-radius:24px;background:#ffe2ed;font-size:14px}
+.tiles div:nth-child(2){background:#ffe4ae}
+.tiles div:nth-child(3){background:#eee6ff}
+.tiles div:last-child{background:#ffddca}
+.page header strong,.tiles strong{display:block;font-weight:850}
+.tiles strong{font-size:21px;margin:6px 0}
+.panel{background:#ffffff;color:#2d1a2a;border-radius:30px;padding:clamp(18px,4vw,44px);margin-top:32px;border:1px solid #eedbcf;scroll-margin:16px;box-shadow:0 18px 40px rgba(41,21,36,.06)}
+.badgePill{background:#ffe2ed;border:1px solid #f3bfd4;color:#bd0066}
+.headingMain{color:#291524}
+.headingAccent{color:#bd0066}
+.subtext{color:#68525d}
+.searchBox{background:#fffaf6;border:2px solid #eedbcf}
+.searchBox:focus-within{border-color:#bd0066}
+.searchInput{color:#291524}
+.searchInput::placeholder{color:#9d8390}
+.primaryBtn{background:linear-gradient(to right,#bd0066,#950051);color:#ffffff}
+.primaryBtn:hover{background:linear-gradient(to right,#a30057,#7d0043)}
+.uploadBtn{background:#291524;color:#ffffff}
+.uploadBtn:hover{background:#3f2238}
+.uploadIcon{color:#ffcd54}
+.switchBtn{background:#fff7ed;color:#291524;border:1px solid #eedbcf}
+.switchBtn:hover{color:#bd0066;border-color:rgba(189,0,102,.4)}
+.headerBar{background:linear-gradient(to right,#ffe2ed,#fff7ed,#eee6ff);border:1px solid #eedbcf}
+.headerIcon{background:linear-gradient(135deg,#bd0066,#7a1258);color:#ffffff}
+.verifiedPill{background:#dcfce7;color:#096545;border:1px solid #86efac}
+.idPill{background:#ffffff;color:#bd0066;border:1px solid #f3bfd4}
+.pickerBox{background:#fffaf6;border:2px solid #eedbcf}
+.pickerItem{background:#ffffff;border:1px solid #eedbcf}
+.pickerItem:hover{background:rgba(255,226,237,.55);border-color:rgba(189,0,102,.5)}
+.pickerAvatar{background:#ffe2ed;color:#bd0066}
+.pickerItem:hover .pickerAvatar{background:#bd0066;color:#ffffff}
+.summaryCard{background:#fffaf6;border:1px solid #eedbcf}
+.summaryTile{background:#ffffff;border:1px solid #eedbcf}
+.noticeBox{background:rgba(255,226,237,.65);border:1px solid #f3bfd4;color:#291524}
+.whatsappBtn{background:#096545;color:#ffffff}
+.whatsappBtn:hover{background:#075238}
+.communityBtn{background:#291524;color:#ffffff}
+.communityBtn:hover{background:#3f2238}
+.statusNotFound{background:rgba(255,226,237,.75);border:2px solid rgba(189,0,102,.4);color:#291524}
+.statusPending{background:rgba(255,228,174,.65);border:2px solid rgba(224,168,46,.5);color:#291524}
+.statusRejected{background:rgba(255,221,202,.75);border:2px solid rgba(209,67,52,.4);color:#291524}
+.page footer{text-align:center;padding:38px 0;font-size:14px;color:#68525d}
+@media(max-width:850px){.tiles{grid-template-columns:1fr 1fr}.hero{flex-direction:column;align-items:stretch}.hero>div{width:100%;max-width:540px;margin:auto}.hero{padding:28px 0;gap:32px}.page header{font-size:13px}.page header small{font-size:11px}.tiles div{padding:14px}.tiles strong{font-size:17px}}

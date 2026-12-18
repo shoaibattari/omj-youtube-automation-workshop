@@ -59,8 +59,16 @@ export default function Navbar() {
             </div>
           </Link>
 
-          {/* Quick link to Final Assessment */}
-          <div className="flex items-center gap-3">
+          {/* Quick link to Final Assessment & Batch 2 Advance */}
+          <div className="flex items-center gap-2 md:gap-3">
+            <Link
+              href="/b2/advance"
+              className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white px-3 py-2 md:px-4 md:py-2.5 rounded-xl font-black text-[11px] md:text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-lg transition-all duration-200 active:scale-95"
+            >
+              <FaIdCard className="text-sm" />
+              <span>B2 Advance Card</span>
+            </Link>
+
             <Link
               href="/test"
               className="bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white px-3.5 py-2 md:px-5 md:py-2.5 rounded-xl font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg transition-all duration-200 active:scale-95"

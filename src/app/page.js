@@ -253,11 +253,19 @@ export default function Home() {
                   <span>Check Student Roll Number</span>
                 </Link>
 
+                <Link
+                  href="/b2/advance"
+                  className="rounded-2xl border border-purple-500/40 bg-purple-950/60 hover:bg-purple-900/70 px-6 py-3.5 text-center font-bold text-sm uppercase text-purple-200 transition flex items-center justify-center gap-2 shadow-lg shadow-purple-900/20"
+                >
+                  <FaIdCard className="text-purple-400" />
+                  <span>Batch 2 Advance Card</span>
+                </Link>
+
                 <a
                   href="https://chat.whatsapp.com/CNQBYrCw3CC8lZ3aJ95pxq"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-2xl border border-emerald-500/30 bg-emerald-950/50 hover:bg-emerald-900/60 px-6 py-3.5 text-center font-bold text-sm uppercase text-emerald-300 transition flex items-center justify-center gap-2 shadow-lg"
+                  className="col-span-1 sm:col-span-2 rounded-2xl border border-emerald-500/30 bg-emerald-950/50 hover:bg-emerald-900/60 px-6 py-3.5 text-center font-bold text-sm uppercase text-emerald-300 transition flex items-center justify-center gap-2 shadow-lg"
                 >
                   <FaWhatsapp className="text-lg text-emerald-400" />
                   <span>YouTube Session Community</span>
@@ -629,6 +637,67 @@ export default function Home() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
+          ADVANCE TACTICS OF YOUTUBE AUTOMATION - BATCH 2 SECTION
+      ======================================================== */}
+      <section className="relative px-4 py-16 bg-gradient-to-b from-[#070714] via-purple-950/20 to-[#070714] border-t border-purple-900/30">
+        <div className="max-w-6xl mx-auto">
+          <div className="rounded-3xl border-2 border-purple-500/30 bg-gradient-to-br from-slate-900/95 via-purple-950/40 to-slate-950 p-8 md:p-12 shadow-2xl relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-purple-600/10 blur-[100px] rounded-full pointer-events-none" />
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-8 space-y-4">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-purple-500/40 bg-purple-950/60 text-purple-300 text-xs font-bold uppercase tracking-widest">
+                  <FaGraduationCap />
+                  <span>Batch 2 • Advance Tactics Program</span>
+                </div>
+
+                <h2 className="text-3xl md:text-5xl font-black uppercase text-white tracking-tight leading-tight">
+                  Advance Tactics of <br />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-400 to-indigo-400">
+                    YouTube Automation
+                  </span>
+                </h2>
+
+                <p className="text-sm md:text-base text-slate-300 leading-relaxed font-normal max-w-2xl">
+                  Specialized advanced module for registered students. Access advanced automation strategies, channel scaling, revenue growth models, and generate your official verified Student ID Card.
+                </p>
+
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <div className="bg-slate-950/80 px-4 py-2 rounded-xl border border-purple-500/20 text-xs">
+                    <span className="text-slate-400 block">Student IDs</span>
+                    <span className="font-mono font-bold text-purple-300">b2-adv-2001 to b2-adv-2064</span>
+                  </div>
+                  <div className="bg-slate-950/80 px-4 py-2 rounded-xl border border-purple-500/20 text-xs">
+                    <span className="text-slate-400 block">Verification</span>
+                    <span className="font-bold text-emerald-300">WhatsApp Verified</span>
+                  </div>
+                  <div className="bg-slate-950/80 px-4 py-2 rounded-xl border border-purple-500/20 text-xs">
+                    <span className="text-slate-400 block">ID Card</span>
+                    <span className="font-bold text-fuchsia-300">Photo Upload & PNG Export</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-4 flex flex-col items-center justify-center gap-4 text-center">
+                <Link
+                  href="/b2/advance"
+                  className="w-full bg-gradient-to-r from-purple-600 via-fuchsia-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-black py-4 px-6 rounded-2xl flex items-center justify-center gap-2.5 shadow-xl shadow-purple-600/30 transition-all uppercase tracking-wider text-sm cursor-pointer active:scale-95"
+                >
+                  <FaIdCard className="text-lg" />
+                  <span>Get Advance Student Card</span>
+                  <FaArrowRight className="text-xs" />
+                </Link>
+
+                <p className="text-[11px] text-slate-400">
+                  Instant verification for registered Batch 2 Advance students
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
