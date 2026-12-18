@@ -25,6 +25,20 @@
   --color-dark: #111111;
   --color-white: #ffffff;
 
+  /* biz camp (/biz) */
+  --color-biz-ink: #1f1320;
+  --color-biz-ink-2: #3a2a36;
+  --color-biz-muted: #6b5563;
+  --color-biz-line: #ece1da;
+  --color-biz-line-2: #e2d3ca;
+  --color-biz-brand: #bd0066;
+  --color-biz-brand-dark: #97004f;
+  --color-biz-brand-soft: #fdebf3;
+  --color-biz-brand-line: #f6c9dc;
+  --color-biz-gold: #f2b84b;
+  --color-biz-bg: #faf7f4;
+  --color-biz-surface-2: #fcfaf8;
+
   /* gradient colors */
   --color-gradient-grey: hsla(0, 0%, 20%, 1);
   --color-gradient-black: hsla(0, 0%, 0%, 1);
@@ -87,4 +101,8 @@
     linear-gradient(to right, currentColor 1px, transparent 1px),
     linear-gradient(to bottom, currentColor 1px, transparent 1px);
   background-size: 40px 40px;
+}
+/* /biz hero bot */
+@keyframes biz-float {
+  50% { transform: translateY(-6px); }
 }
